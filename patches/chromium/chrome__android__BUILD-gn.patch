@@ -1,0 +1,12 @@
+diff --git a/chrome/android/BUILD.gn b/chrome/android/BUILD.gn
+index 536648efa0..1804e02ec7 100644
+--- a/chrome/android/BUILD.gn
++++ b/chrome/android/BUILD.gn
+@@ -779,6 +779,7 @@ if (_is_default_toolchain) {
+       "//third_party/blink/public/mojom:mojom_platform_java",
+       "//third_party/gif_player:gif_player_java",
+       "//third_party/jni_zero:jni_zero_java",
++      "//components/tor:tor_java",
+       "//third_party/kotlin_stdlib:kotlin_stdlib_java",
+       "//third_party/metrics_proto:metrics_proto_java",
+       "//ui/accessibility:ax_base_java",

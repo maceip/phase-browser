@@ -1,0 +1,15 @@
+diff --git a/chrome/android/chrome_public_apk_tmpl.gni b/chrome/android/chrome_public_apk_tmpl.gni
+index fd5405b1aa..14884d2eff 100644
+--- a/chrome/android/chrome_public_apk_tmpl.gni
++++ b/chrome/android/chrome_public_apk_tmpl.gni
+@@ -674,6 +674,10 @@ template("chrome_common_apk_or_module_tmpl") {
+           [ "//components/crash/core/app:chrome_crashpad_handler_named_as_so" ]
+       loadable_modules += [ "$root_out_dir/libchrome_crashpad_handler.so" ]
+       library_always_compress += [ "libchrome_crashpad_handler.so" ]
++
++      # Tor binary bundled as .so for APK packaging
++      deps += [ "//third_party/tor:tor_binary_named_as_so" ]
++      loadable_modules += [ "$root_out_dir/libtor.so" ]
+     } else if (!_is_trichrome) {
+       # Crashpad trampoline lives in TrichromeLibrary.apk.
+       # https://chromium.googlesource.com/chromium/src/+/main/docs/android_native_libraries.md#Crashpad-Packaging

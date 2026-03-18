@@ -1,0 +1,12 @@
+# Downloaded toolchains (fetched by build scripts)
+build/llvm/
+build/rust/
+build/node/
+build/msvc-cache/
+build/msvc-wine/
+build/winsysroot/
+*.tar.xz
+*.stamp
+
+# Build output
+out/

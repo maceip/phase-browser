@@ -1,0 +1,64 @@
+diff --git a/chrome/app/settings_strings.grdp b/chrome/app/settings_strings.grdp
+index bd624e2e66..4f2839397c 100644
+--- a/chrome/app/settings_strings.grdp
++++ b/chrome/app/settings_strings.grdp
+@@ -993,6 +993,59 @@
+     Show downloads when they're done
+   </message>
+ 
++  <!-- Sovereignty Page -->
++  <message name="IDS_SETTINGS_SOVEREIGNTY" desc="Name of the sovereignty settings page.">
++    Sovereignty
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_TOR" desc="Label for Tor section in sovereignty settings.">
++    Tor
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_TOR_ENABLE" desc="Toggle label to enable Tor.">
++    Enable Tor
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_TOR_ENABLE_SUBLABEL" desc="Sublabel for the Tor enable toggle.">
++    Route .onion traffic through the Tor network
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_TOR_STATUS" desc="Label for Tor connection status.">
++    Status
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_TOR_SOCKS_PORT" desc="Label for Tor SOCKS port.">
++    SOCKS Port
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_TOR_CONTROL_PORT" desc="Label for Tor control port.">
++    Control Port
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_TOR_HIDDEN_SERVICE" desc="Label for Tor hidden service address.">
++    Hidden Service (.onion)
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_IPFS" desc="Label for IPFS section in sovereignty settings.">
++    IPFS
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_IPFS_DNSLINK_FALLBACK" desc="Toggle label for DNSLink gateway fallback.">
++    DNSLink fallback to gateway
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_IPFS_DNSLINK_FALLBACK_SUBLABEL" desc="Sublabel for DNSLink fallback toggle.">
++    Fall back to gateway when DNSLink fails
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_IPFS_DISCOVERY_HTTP" desc="Toggle label for HTTP gateway discovery.">
++    HTTP gateway discovery
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_IPFS_DISCOVERY_HTTP_SUBLABEL" desc="Sublabel for HTTP discovery toggle.">
++    Allow discovery of unencrypted HTTP gateways
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_IPFS_DISCOVERY_RATE" desc="Label for IPFS discovery rate.">
++    Discovery Rate
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_MY_DEVICES" desc="Label for My Devices section in sovereignty settings.">
++    My Devices
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_MY_DEVICES_ADD" desc="Button label to add a device.">
++    Add device
++  </message>
++  <message name="IDS_SETTINGS_SOVEREIGNTY_MY_DEVICES_NONE" desc="Message shown when no devices are linked.">
++    No devices linked yet
++  </message>
++
+   <!-- On Startup Page -->
+   <message name="IDS_SETTINGS_ON_STARTUP" desc="Name of the on startup page.">
+     On startup

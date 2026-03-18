@@ -1,0 +1,17 @@
+diff --git a/services/network/public/cpp/is_potentially_trustworthy.cc b/services/network/public/cpp/is_potentially_trustworthy.cc
+index 2c3f235060..c888701398 100644
+--- a/services/network/public/cpp/is_potentially_trustworthy.cc
++++ b/services/network/public/cpp/is_potentially_trustworthy.cc
+@@ -303,6 +303,12 @@ bool IsOriginPotentiallyTrustworthy(const url::Origin& origin) {
+   // 5. If origin’s host component is "localhost" or falls within ".localhost",
+   //    and the user agent conforms to the name resolution rules in
+   //    [let-localhost-be-localhost], return "Potentially Trustworthy".
++  // .onion addresses are self-authenticating (RFC 7686): the hostname IS the
++  // public key hash. The Tor protocol provides end-to-end encryption and
++  // authentication equivalent to TLS, so treat them as secure contexts.
++  if (base::EndsWith(origin.host(), ".onion", base::CompareCase::INSENSITIVE_ASCII))
++    return true;
++
+   if (net::IsLocalhost(origin.GetURL()))
+     return true;
+ 

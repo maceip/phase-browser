@@ -1,0 +1,14 @@
+diff --git a/chrome/browser/signin/dice_web_signin_interceptor.cc b/chrome/browser/signin/dice_web_signin_interceptor.cc
+index 0c44923cb0..cbbd3d7f4a 100644
+--- a/chrome/browser/signin/dice_web_signin_interceptor.cc
++++ b/chrome/browser/signin/dice_web_signin_interceptor.cc
+@@ -842,6 +842,9 @@ bool DiceWebSigninInterceptor::ShouldShowMultiUserBubble(
+ bool DiceWebSigninInterceptor::ShouldShowChromeSigninBubble(
+     const GaiaId& gaia_id,
+     const std::string& email) const {
++  // ugc: disable signin promo
++  return false;
++
+   // If the access point is not set, we cannot accurately know if we have to
+   // show the bubble or not, so we will not show it.
+   if (state_->access_point_ == signin_metrics::AccessPoint::kUnknown) {

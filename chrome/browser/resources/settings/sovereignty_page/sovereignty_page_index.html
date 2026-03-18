@@ -1,0 +1,27 @@
+<style include="settings-shared">
+  cr-view-manager [hidden-by-search],
+  cr-view-manager[show-all] [slot=view][data-parent-view-id] {
+    display: none;
+  }
+
+  cr-view-manager [slot=view]:not(.closing) {
+    position: initial;
+  }
+</style>
+
+<cr-view-manager id="viewManager" class="cr-centered-card-container"
+    show-all$="[[shouldShowAll]]">
+  <settings-sovereignty-page slot="view" id="parent" prefs="{{prefs}}">
+  </settings-sovereignty-page>
+
+  <settings-sovereignty-tor-subpage slot="view" id="tor"
+      data-parent-view-id="parent" prefs="{{prefs}}"
+      route-path$="[[routes_.SOVEREIGNTY_TOR.path]]">
+  </settings-sovereignty-tor-subpage>
+
+  <settings-sovereignty-ipfs-subpage slot="view" id="ipfs"
+      data-parent-view-id="parent" prefs="{{prefs}}"
+      route-path$="[[routes_.SOVEREIGNTY_IPFS.path]]">
+  </settings-sovereignty-ipfs-subpage>
+
+</cr-view-manager>

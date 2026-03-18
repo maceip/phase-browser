@@ -1,0 +1,59 @@
+diff --git a/url/url_util.cc b/url/url_util.cc
+index 0aca7cc156..bc6d945385 100644
+--- a/url/url_util.cc
++++ b/url/url_util.cc
+@@ -60,6 +60,8 @@ struct SchemeRegistry {
+        SCHEME_WITH_HOST_PORT_AND_USER_INFORMATION},  // WebSocket secure.
+       {kWsScheme, SCHEME_WITH_HOST_PORT_AND_USER_INFORMATION},  // WebSocket.
+       {kFileSystemScheme, SCHEME_WITHOUT_AUTHORITY},
++      {"ipfs", SCHEME_WITH_HOST},
++      {"ipns", SCHEME_WITH_HOST},
+   };
+ 
+   // Schemes that are allowed for referrers.
+@@ -72,6 +74,8 @@ struct SchemeRegistry {
+   std::vector<SchemeWithType> referrer_schemes = {
+       {kHttpsScheme, SCHEME_WITH_HOST_PORT_AND_USER_INFORMATION},
+       {kHttpScheme, SCHEME_WITH_HOST_PORT_AND_USER_INFORMATION},
++      {"ipfs", SCHEME_WITH_HOST},
++      {"ipns", SCHEME_WITH_HOST},
+   };
+ 
+   // Schemes that do not trigger mixed content warning.
+@@ -80,6 +84,8 @@ struct SchemeRegistry {
+       kWssScheme,
+       kDataScheme,
+       kAboutScheme,
++      "ipfs",
++      "ipns",
+   };
+ 
+   // Schemes that normal pages cannot link to or access (i.e., with the same
+@@ -101,11 +107,14 @@ struct SchemeRegistry {
+       kHttpsScheme,
+       kHttpScheme,
+       kDataScheme,
++      "ipfs",
++      "ipns",
+   };
+ 
+   // Schemes that can be used by web to store data (local storage, etc).
+   std::vector<std::string> web_storage_schemes = {
+       kHttpsScheme, kHttpScheme, kFileScheme, kFtpScheme, kWssScheme, kWsScheme,
++      "ipfs", "ipns",
+   };
+ 
+   // Schemes that can bypass the Content-Security-Policy (CSP) checks.
+@@ -297,7 +306,11 @@ bool DoCanonicalize(std::basic_string_view<CHAR> spec,
+     success =
+         CanonicalizeFileSystemUrl(spec, ParseFileSystemUrl(spec),
+                                   charset_converter, output, output_parsed);
+-
++  } else if (DoCompareSchemeComponent(spec, scheme, "ipfs")) {
++    // Switch multibase away from case-sensitive ones before continuing canonicalization.
++    auto parsed_input = ParseStandardUrl(spec);
++    success = CanonicalizeIpfsURL(spec, parsed_input, scheme_type,
++                                  charset_converter, output, output_parsed);
+   } else if (DoIsStandard(std::optional(scheme.AsViewOn(spec)), &scheme_type)) {
+     // All "normal" URLs.
+     success = CanonicalizeStandardUrl(spec, ParseStandardUrl(spec), scheme_type,

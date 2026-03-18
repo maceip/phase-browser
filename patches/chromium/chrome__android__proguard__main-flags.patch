@@ -1,0 +1,11 @@
+diff --git a/chrome/android/proguard/main.flags b/chrome/android/proguard/main.flags
+index ec25575c1d..7c2c9e0095 100644
+--- a/chrome/android/proguard/main.flags
++++ b/chrome/android/proguard/main.flags
+@@ -33,3 +33,6 @@
+ # TODO(crbug.com/430099860): Remove once OnDemandModuleEntryPointsImpl is not
+ # removed due to being unused.
+ -dontwarn org.chromium.chrome.modules.on_demand.OnDemandModuleEntryPointsImpl
++
++# Sovereignty settings fragments — loaded by class name from XML preferences.
++# R8 cannot see these references and will strip them without keep rules.

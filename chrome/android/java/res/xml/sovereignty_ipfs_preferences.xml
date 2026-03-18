@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright 2024 The Chromium Authors
+Use of this source code is governed by a BSD-style license that can be
+found in the LICENSE file.
+-->
+
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
+        android:key="ipfs_dnslink_fallback"
+        android:title="@string/sovereignty_ipfs_dnslink_fallback"
+        android:summary="@string/sovereignty_ipfs_dnslink_fallback_summary"
+        android:defaultValue="false" />
+
+    <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
+        android:key="ipfs_discovery_http"
+        android:title="@string/sovereignty_ipfs_discovery_http"
+        android:summary="@string/sovereignty_ipfs_discovery_http_summary"
+        android:defaultValue="false" />
+
+    <Preference
+        android:key="ipfs_activity_log"
+        android:title="@string/sovereignty_tor_activity_log"
+        android:selectable="false" />
+
+</PreferenceScreen>

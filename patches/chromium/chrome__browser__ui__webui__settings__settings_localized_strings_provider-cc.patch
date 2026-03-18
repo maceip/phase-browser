@@ -1,0 +1,47 @@
+diff --git a/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc b/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
+index 3b6a6bae97..03bf3d3266 100644
+--- a/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
++++ b/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
+@@ -1302,6 +1302,34 @@ void AddLanguagesStrings(content::WebUIDataSource* html_source,
+ #endif  // BUILDFLAG(IS_CHROMEOS)
+ }
+ 
++void AddSovereigntyStrings(content::WebUIDataSource* html_source) {
++  static constexpr webui::LocalizedString kLocalizedStrings[] = {
++      {"sovereignty", IDS_SETTINGS_SOVEREIGNTY},
++      {"sovereigntyTor", IDS_SETTINGS_SOVEREIGNTY_TOR},
++      {"sovereigntyTorEnable", IDS_SETTINGS_SOVEREIGNTY_TOR_ENABLE},
++      {"sovereigntyTorEnableSublabel",
++       IDS_SETTINGS_SOVEREIGNTY_TOR_ENABLE_SUBLABEL},
++      {"sovereigntyTorStatus", IDS_SETTINGS_SOVEREIGNTY_TOR_STATUS},
++      {"sovereigntyTorSocksPort", IDS_SETTINGS_SOVEREIGNTY_TOR_SOCKS_PORT},
++      {"sovereigntyTorControlPort",
++       IDS_SETTINGS_SOVEREIGNTY_TOR_CONTROL_PORT},
++      {"sovereigntyTorHiddenService",
++       IDS_SETTINGS_SOVEREIGNTY_TOR_HIDDEN_SERVICE},
++      {"sovereigntyIpfs", IDS_SETTINGS_SOVEREIGNTY_IPFS},
++      {"sovereigntyIpfsDnslinkFallback",
++       IDS_SETTINGS_SOVEREIGNTY_IPFS_DNSLINK_FALLBACK},
++      {"sovereigntyIpfsDnslinkFallbackSublabel",
++       IDS_SETTINGS_SOVEREIGNTY_IPFS_DNSLINK_FALLBACK_SUBLABEL},
++      {"sovereigntyIpfsDiscoveryHttp",
++       IDS_SETTINGS_SOVEREIGNTY_IPFS_DISCOVERY_HTTP},
++      {"sovereigntyIpfsDiscoveryHttpSublabel",
++       IDS_SETTINGS_SOVEREIGNTY_IPFS_DISCOVERY_HTTP_SUBLABEL},
++      {"sovereigntyIpfsDiscoveryRate",
++       IDS_SETTINGS_SOVEREIGNTY_IPFS_DISCOVERY_RATE},
++  };
++  html_source->AddLocalizedStrings(kLocalizedStrings);
++}
++
+ void AddOnStartupStrings(content::WebUIDataSource* html_source) {
+   static constexpr webui::LocalizedString kLocalizedStrings[] = {
+       {"onStartup", IDS_SETTINGS_ON_STARTUP},
+@@ -4084,6 +4112,7 @@ void AddLocalizedStrings(content::WebUIDataSource* html_source,
+   AddPerformanceStrings(html_source);
+   AddLanguagesStrings(html_source, profile);
+   AddOnStartupStrings(html_source);
++  AddSovereigntyStrings(html_source);
+   AddPeopleStrings(html_source, profile);
+   AddPrivacySandboxStrings(html_source, profile);
+   AddPrivacyGuideStrings(html_source, profile);

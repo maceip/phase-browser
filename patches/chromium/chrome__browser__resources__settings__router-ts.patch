@@ -1,0 +1,15 @@
+diff --git a/chrome/browser/resources/settings/router.ts b/chrome/browser/resources/settings/router.ts
+index f4d7e51eb5..8c45504ca1 100644
+--- a/chrome/browser/resources/settings/router.ts
++++ b/chrome/browser/resources/settings/router.ts
+@@ -37,6 +37,10 @@ export interface SettingsRoutes {
+   MANAGE_PROFILE: Route;
+   OFFER_WRITING_HELP: Route;
+   ON_STARTUP: Route;
++  SOVEREIGNTY: Route;
++  SOVEREIGNTY_TOR: Route;
++  SOVEREIGNTY_IPFS: Route;
++  SOVEREIGNTY_MY_DEVICES: Route;
+   PASSKEYS: Route;
+   PAYMENTS: Route;
+   PEOPLE: Route;

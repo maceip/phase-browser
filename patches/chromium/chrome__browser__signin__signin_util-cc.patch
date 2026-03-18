@@ -1,0 +1,24 @@
+diff --git a/chrome/browser/signin/signin_util.cc b/chrome/browser/signin/signin_util.cc
+index 6f35261ce8..005c755752 100644
+--- a/chrome/browser/signin/signin_util.cc
++++ b/chrome/browser/signin/signin_util.cc
+@@ -438,6 +438,9 @@ bool HasExplicitlyDisabledHistorySync(
+ 
+ ShouldShowHistorySyncOptinResult ShouldShowHistorySyncOptinScreen(
+     Profile& profile) {
++  // ugc: disable signin promo
++  return ShouldShowHistorySyncOptinResult::kSkipSyncForbidden;
++
+   if (GetSignedInState(IdentityManagerFactory::GetForProfile(&profile)) !=
+       signin_util::SignedInState::kSignedIn) {
+     return ShouldShowHistorySyncOptinResult::kSkipUserNotSignedIn;
+@@ -573,6 +576,9 @@ bool IsValidAccessPointForHistoryOptinScreen(
+ }
+ 
+ bool ShouldShowAvatarSyncPromo(Profile* profile) {
++  // ugc: disable signin promo
++  return false;
++
+   CHECK(switches::IsAvatarSyncPromoFeatureEnabled());
+ 
+   // Do not show the promo for users that are not signed in. (E.g. Signed out,

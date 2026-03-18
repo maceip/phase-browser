@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefs_sovereignty">Sovereignty</string>
+    <string name="prefs_sovereignty_summary">Tor, IPFS, and activity log</string>
+    <string name="sovereignty_tor_title">Tor</string>
+    <string name="sovereignty_tor_enable">Enable Tor</string>
+    <string name="sovereignty_tor_enable_summary">Route .onion traffic through the Tor network</string>
+    <string name="sovereignty_tor_status">Status</string>
+    <string name="sovereignty_tor_socks_port">SOCKS Port</string>
+    <string name="sovereignty_tor_control_port">Control Port</string>
+    <string name="sovereignty_tor_runtime">Runtime</string>
+    <string name="sovereignty_tor_activity_log">Recent Activity</string>
+    <string name="sovereignty_tor_waiting_for_service">Enable requested. Waiting for Tor service to report status.</string>
+    <string name="sovereignty_tor_runtime_summary">Preference: %1$s\nService status: %2$s\nJNI bridge: %3$s</string>
+    <string name="sovereignty_tor_runtime_enabled">enabled</string>
+    <string name="sovereignty_tor_runtime_disabled">disabled</string>
+    <string name="sovereignty_tor_runtime_running">running</string>
+    <string name="sovereignty_tor_runtime_stopped">stopped</string>
+    <string name="sovereignty_ipfs_title">IPFS</string>
+    <string name="sovereignty_ipfs_dnslink_fallback">DNSLink fallback to gateway</string>
+    <string name="sovereignty_ipfs_dnslink_fallback_summary">Fall back to gateway when DNSLink fails</string>
+    <string name="sovereignty_ipfs_discovery_http">HTTP gateway discovery</string>
+    <string name="sovereignty_ipfs_discovery_http_summary">Allow discovery of unencrypted HTTP gateways</string>
+    <string name="sovereignty_activity_log_title">Activity Log</string>
+    <string name="sovereignty_activity_log_summary">View sovereignty component activity</string>
+    <string name="sovereignty_activity_log_empty">No activity logged yet.</string>
+</resources>

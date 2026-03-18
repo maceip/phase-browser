@@ -1,0 +1,28 @@
+diff --git a/chrome/browser/resources/settings/page_visibility.ts b/chrome/browser/resources/settings/page_visibility.ts
+index feff9bdf64..bca50336c6 100644
+--- a/chrome/browser/resources/settings/page_visibility.ts
++++ b/chrome/browser/resources/settings/page_visibility.ts
+@@ -17,6 +17,7 @@ export interface PageVisibility {
+   extensions?: boolean;
+   languages?: boolean;
+   onStartup?: boolean;
++  sovereignty?: boolean;
+   people?: boolean;
+   performance?: boolean;
+   privacy?: boolean|PrivacyPageVisibility;
+@@ -58,6 +59,7 @@ function createPageVisibility(): PageVisibility|undefined {
+     extensions: false,
+     languages: false,
+     onStartup: false,
++    sovereignty: false,
+     people: false,
+     performance: false,
+     privacy: false,
+@@ -73,6 +75,7 @@ function createPageVisibility(): PageVisibility|undefined {
+     autofill: false,
+     people: false,
+     onStartup: false,
++    sovereignty: false,
+     reset: false,
+     safetyHub: false,
+     appearance: {

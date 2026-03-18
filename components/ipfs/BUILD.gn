@@ -1,0 +1,69 @@
+import("//testing/test.gni")
+import("//third_party/ipfs_client/args.gni")
+
+if (enable_ipfs) {
+
+    component("ipfs") {
+      sources = [
+        "block_http_request.cc",
+    "block_http_request.h",
+    "cache_requestor.cc",
+    "cache_requestor.h",
+    "chromium_cbor_adapter.cc",
+    "chromium_cbor_adapter.h",
+    "chromium_dns_txt_lookup.cc",
+    "chromium_dns_txt_lookup.h",
+    "chromium_http.cc",
+    "chromium_http.h",
+    "chromium_ipfs_context.cc",
+    "chromium_ipfs_context.h",
+    "chromium_json_adapter.cc",
+    "chromium_json_adapter.h",
+    "dns_txt_request.cc",
+    "dns_txt_request.h",
+    "export.h",
+    "inter_request_state.cc",
+    "inter_request_state.h",
+    "interceptor.cc",
+    "interceptor.h",
+    "ipfs_pipe.cc",
+    "ipfs_pipe.h",
+    "ipfs_features.cc",
+    "ipfs_features.h",
+    "ipfs_url_loader.cc",
+    "ipfs_url_loader.h",
+    "json_parser_adapter.cc",
+    "json_parser_adapter.h",
+    "preferences.cc",
+    "preferences.h",
+    "url_loader_factory.cc",
+    "url_loader_factory.h",
+    "virtual_optional.h",
+      ]
+      defines = [  ]
+      include_dirs = [
+        "."
+      ]
+      deps = [
+        "//components/sovereignty",
+        "//content",
+        "//crypto",
+        "//base",
+        "//components/cbor",
+        "//components/prefs",
+        "//components/webcrypto:webcrypto",
+        "//mojo/public/cpp/bindings",
+        "//services/network:network_service",
+        "//services/network/public/cpp:cpp",
+        "//services/network/public/mojom:url_loader_base",
+        "//url",
+        "//third_party/blink/public:blink",
+        "//third_party/ipfs_client",
+      ]
+      public_deps = [
+        "//third_party/ipfs_client",
+      ]
+      defines = [ "IS_IPFS_IMPL" ]
+    }
+
+}

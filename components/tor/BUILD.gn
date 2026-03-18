@@ -1,0 +1,81 @@
+import("//build/config/features.gni")
+
+component("tor") {
+  sources = [
+    "hidden_service_manager.cc",
+    "hidden_service_manager.h",
+    "onion_interceptor.cc",
+    "onion_interceptor.h",
+    "onion_url_loader.cc",
+    "onion_url_loader.h",
+    "tor_export.h",
+    "tor_features.cc",
+    "tor_features.h",
+    "tor_preferences.cc",
+    "tor_preferences.h",
+    "tor_process_manager.cc",
+    "tor_process_manager.h",
+    "tor_service.cc",
+    "tor_service.h",
+    "tor_pipe.cc",
+    "tor_pipe.h",
+    "tor_control_util.cc",
+    "tor_control_util.h",
+  ]
+
+  defines = [ "IS_TOR_IMPL" ]
+
+  include_dirs = [ "." ]
+
+  deps = [
+    "//base",
+    "//components/prefs",
+    "//components/sovereignty",
+    "//content/public/browser",
+    "//mojo/public/cpp/bindings",
+    "//net",
+    "//services/network:network_service",
+    "//services/network/public/cpp:cpp",
+    "//services/network/public/mojom:url_loader_base",
+    "//services/network/public/mojom",
+    "//url",
+  ]
+
+  if (is_android) {
+    # On Android, Tor runs in-process via JNI — link the tor static library
+    # and the JNI bridge directly into the component.
+    sources += [
+      "android/tor_jni_bridge.cc",
+      "android/tor_jni_bridge.h",
+    ]
+    deps += [
+      ":tor_jni_headers",
+      "//third_party/jni_zero",
+      "//third_party/tor",
+    ]
+  } else {
+    # On desktop, Tor runs as a child process.
+    data_deps = [ "//third_party/tor:tor_binary" ]
+  }
+}
+
+if (is_android) {
+  import("//third_party/jni_zero/jni_zero.gni")
+
+  generate_jni("tor_jni_headers") {
+    sources = [
+      "android/java/src/org/chromium/components/tor/TorJniBridge.java",
+    ]
+  }
+
+  android_library("tor_java") {
+    sources = [
+      "android/java/src/org/chromium/components/tor/TorJniBridge.java",
+    ]
+    srcjar_deps = [ ":tor_jni_headers" ]
+    deps = [
+      "//build/android:build_java",
+      "//third_party/jni_zero:jni_zero_java",
+    ]
+  }
+}

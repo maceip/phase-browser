@@ -1,0 +1,20 @@
+diff --git a/chrome/browser/ui/webui/settings/settings_ui.cc b/chrome/browser/ui/webui/settings/settings_ui.cc
+index 35de25ad83..c055e54cbb 100644
+--- a/chrome/browser/ui/webui/settings/settings_ui.cc
++++ b/chrome/browser/ui/webui/settings/settings_ui.cc
+@@ -79,6 +79,7 @@
+ #include "chrome/browser/ui/webui/settings/settings_clear_browsing_data_handler.h"
+ #include "chrome/browser/ui/webui/settings/settings_localized_strings_provider.h"
+ #include "chrome/browser/ui/webui/settings/settings_media_devices_selection_handler.h"
++#include "chrome/browser/ui/webui/settings/settings_sovereignty_handler.h"
+ #include "chrome/browser/ui/webui/settings/settings_page_ui_handler.h"
+ #include "chrome/browser/ui/webui/settings/settings_secure_dns_handler.h"
+ #include "chrome/browser/ui/webui/settings/settings_security_key_handler.h"
+@@ -258,6 +259,7 @@ SettingsUI::SettingsUI(content::WebUI* web_ui)
+   AddSettingsPageUIHandler(std::make_unique<PrivacySandboxHandler>());
+   AddSettingsPageUIHandler(std::make_unique<SearchEnginesHandler>(profile));
+   AddSettingsPageUIHandler(std::make_unique<SecureDnsHandler>());
++  AddSettingsPageUIHandler(std::make_unique<SovereigntyHandler>(profile));
+   AddSettingsPageUIHandler(std::make_unique<SiteSettingsHandler>(profile));
+   AddSettingsPageUIHandler(std::make_unique<StartupPagesHandler>(web_ui));
+   AddSettingsPageUIHandler(std::make_unique<SecurityKeysPINHandler>());

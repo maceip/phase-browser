@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright 2024 The Chromium Authors
+Use of this source code is governed by a BSD-style license that can be
+found in the LICENSE file.
+-->
+
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
+        android:key="tor_enabled"
+        android:title="@string/sovereignty_tor_enable"
+        android:summary="@string/sovereignty_tor_enable_summary"
+        android:defaultValue="false" />
+
+    <Preference
+        android:key="tor_status"
+        android:title="@string/sovereignty_tor_status"
+        android:selectable="false" />
+
+    <Preference
+        android:key="tor_socks_port"
+        android:title="@string/sovereignty_tor_socks_port"
+        android:selectable="false" />
+
+    <Preference
+        android:key="tor_control_port"
+        android:title="@string/sovereignty_tor_control_port"
+        android:selectable="false" />
+
+    <Preference
+        android:key="tor_runtime"
+        android:title="@string/sovereignty_tor_runtime"
+        android:selectable="false" />
+
+    <Preference
+        android:key="tor_activity_log"
+        android:title="@string/sovereignty_tor_activity_log"
+        android:selectable="false" />
+
+</PreferenceScreen>

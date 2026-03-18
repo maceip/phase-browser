@@ -1,0 +1,98 @@
+  <style include="cr-shared-style settings-shared">
+    .log-section {
+      margin-top: 16px;
+    }
+    .log-header {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      padding: 12px 0;
+      user-select: none;
+    }
+    .log-header .label {
+      flex: 1;
+      font-weight: 500;
+      color: var(--cr-primary-text-color);
+    }
+    .log-toggle-icon {
+      transition: transform 200ms;
+    }
+    .log-toggle-icon[expanded] {
+      transform: rotate(180deg);
+    }
+    .log-container {
+      background: var(--cr-card-background-color);
+      border: 1px solid var(--cr-separator-color);
+      border-radius: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+      font-family: monospace;
+      font-size: 11px;
+      padding: 8px;
+    }
+    .log-entry {
+      padding: 2px 0;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .log-entry[level="error"] { color: var(--google-red-700); }
+    .log-entry[level="warn"] { color: var(--google-yellow-700); }
+    .log-entry[level="info"] { color: var(--cr-secondary-text-color); }
+    .log-empty {
+      color: var(--cr-secondary-text-color);
+      padding: 16px;
+      text-align: center;
+    }
+    .log-actions {
+      display: flex;
+      justify-content: flex-end;
+      padding: 8px 0;
+    }
+  </style>
+  <settings-section page-title="$i18n{sovereignty}"
+      class="cr-centered-card-container">
+    <cr-link-row id="torLinkRow"
+        class="first"
+        start-icon="settings:security"
+        label="$i18n{sovereigntyTor}"
+        on-click="onTorClick_"
+        role-description="$i18n{subpageArrowRoleDescription}">
+    </cr-link-row>
+    <cr-link-row id="ipfsLinkRow"
+        class="hr"
+        start-icon="settings:web"
+        label="$i18n{sovereigntyIpfs}"
+        on-click="onIpfsClick_"
+        role-description="$i18n{subpageArrowRoleDescription}">
+    </cr-link-row>
+
+  </settings-section>
+
+  <settings-section page-title="" class="cr-centered-card-container">
+    <div class="log-section">
+      <div class="log-header" on-click="toggleLog_">
+        <span class="label">Activity Log</span>
+        <cr-icon icon="cr:arrow-drop-down"
+            class="log-toggle-icon"
+            expanded$="[[logExpanded_]]">
+        </cr-icon>
+      </div>
+      <template is="dom-if" if="[[logExpanded_]]">
+        <div class="log-container" id="logContainer">
+          <template is="dom-if" if="[[!hasLogEntries_(logEntries_)]]">
+            <div class="log-empty">No activity logged yet.</div>
+          </template>
+          <template is="dom-repeat" items="[[logEntries_]]">
+            <div class="log-entry" level$="[[item.lvl]]">
+              <span>[[formatTimestamp_(item.ts)]]</span>
+              <span>[[[item.src]]]</span>
+              <span>[[item.msg]]</span>
+            </div>
+          </template>
+        </div>
+        <div class="log-actions">
+          <cr-button on-click="clearLog_">Clear log</cr-button>
+        </div>
+      </template>
+    </div>
+  </settings-section>

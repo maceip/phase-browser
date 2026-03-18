@@ -1,0 +1,5 @@
+# Keep Sovereignty settings fragments — loaded by class name from XML preferences.
+-keep class org.chromium.chrome.browser.sovereignty.SovereigntySettingsFragment { *; }
+-keep class org.chromium.chrome.browser.sovereignty.SovereigntyTorFragment { *; }
+-keep class org.chromium.chrome.browser.sovereignty.SovereigntyIpfsFragment { *; }
+-keep class org.chromium.chrome.browser.sovereignty.SovereigntyActivityLogFragment { *; }

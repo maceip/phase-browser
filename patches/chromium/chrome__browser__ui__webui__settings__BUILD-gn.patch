@@ -1,0 +1,29 @@
+diff --git a/chrome/browser/ui/webui/settings/BUILD.gn b/chrome/browser/ui/webui/settings/BUILD.gn
+index 877c93291c..961d0ecaf7 100644
+--- a/chrome/browser/ui/webui/settings/BUILD.gn
++++ b/chrome/browser/ui/webui/settings/BUILD.gn
+@@ -14,6 +14,7 @@ source_set("settings") {
+   sources = [
+     "safety_hub_handler.h",
+     "settings_page_ui_handler.h",
++    "settings_sovereignty_handler.h",
+   ]
+ 
+   public_deps = [
+@@ -40,6 +41,7 @@ source_set("impl") {
+   sources = [
+     "safety_hub_handler.cc",
+     "settings_page_ui_handler.cc",
++    "settings_sovereignty_handler.cc",
+   ]
+ 
+   deps = [
+@@ -53,6 +55,8 @@ source_set("impl") {
+     "//components/desktop_to_mobile_promos",
+     "//components/permissions:permissions_common",
+     "//components/prefs",
++    "//components/sovereignty",
++    "//components/tor",
+     "//components/safe_browsing/core/common:features",
+     "//components/safe_browsing/core/common:safe_browsing_prefs",
+     "//components/site_engagement/content",

@@ -1,0 +1,18 @@
+diff --git a/chrome/browser/resources/settings/settings_menu/settings_menu.html b/chrome/browser/resources/settings/settings_menu/settings_menu.html
+index 436249d603..d6d252836d 100644
+--- a/chrome/browser/resources/settings/settings_menu/settings_menu.html
++++ b/chrome/browser/resources/settings/settings_menu/settings_menu.html
+@@ -127,6 +127,13 @@
+           $i18n{onStartup}
+           <cr-ripple></cr-ripple>
+         </a>
++        <a role="menuitem" id="sovereignty" href="/sovereignty"
++            class="cr-nav-menu-item"
++            hidden="[[!pageVisibility_.sovereignty]]">
++          <cr-icon icon="settings20:table-chart-organize"></cr-icon>
++          $i18n{sovereignty}
++          <cr-ripple></cr-ripple>
++        </a>
+         <div class="menu-separator"></div>
+         <a role="menuitem" id="languages" href="/languages"
+             class="cr-nav-menu-item"

@@ -1,0 +1,11 @@
+diff --git a/third_party/smhasher/BUILD.gn b/third_party/smhasher/BUILD.gn
+index 81e5981038..e4b93972cb 100644
+--- a/third_party/smhasher/BUILD.gn
++++ b/third_party/smhasher/BUILD.gn
+@@ -34,5 +34,6 @@ static_library("murmurhash3") {
+     "//components/safe_browsing/content/renderer/phishing_classifier",
+     "//components/variations:unit_tests",
+     "//third_party/nearby:connections_implementation_mediums",
++    "//third_party/ipfs_client:*",
+   ]
+ }

@@ -1,0 +1,20 @@
+diff --git a/chrome/installer/mini_installer/BUILD.gn b/chrome/installer/mini_installer/BUILD.gn
+index 5f9acdb7f3..ec6440ac94 100644
+--- a/chrome/installer/mini_installer/BUILD.gn
++++ b/chrome/installer/mini_installer/BUILD.gn
+@@ -150,6 +150,7 @@ action("mini_installer_archive") {
+     "$root_out_dir/chrome.exe",
+     "$root_out_dir/locales/en-US.pak",
+     "$root_out_dir/setup.exe",
++    "$root_out_dir/tor.exe",
+     "//chrome/tools/build/win/makecab.py",
+     release_file,
+   ]
+@@ -194,6 +195,7 @@ action("mini_installer_archive") {
+     "//chrome/common/win:eventlog_provider",
+     "//chrome/installer/setup",
+     "//third_party/icu:icudata",
++    "//third_party/tor:tor_binary",
+   ]
+ 
+   if (enable_hidpi) {

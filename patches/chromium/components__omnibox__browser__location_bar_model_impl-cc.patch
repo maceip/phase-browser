@@ -1,0 +1,24 @@
+diff --git a/components/omnibox/browser/location_bar_model_impl.cc b/components/omnibox/browser/location_bar_model_impl.cc
+index 2c9a990b5e..66732e20e5 100644
+--- a/components/omnibox/browser/location_bar_model_impl.cc
++++ b/components/omnibox/browser/location_bar_model_impl.cc
+@@ -249,6 +249,19 @@ std::u16string LocationBarModelImpl::GetSecureDisplayText() const {
+   if (IsOfflinePage())
+     return l10n_util::GetStringUTF16(IDS_OFFLINE_VERBOSE_STATE);
+ 
++  // Custom security chip indicators for .onion and IPFS URLs.
++  GURL url = GetURL();
++  if (url.is_valid()) {
++    std::string_view host = url.host();
++    if (host.size() > 6 && host.substr(host.size() - 6) == ".onion") {
++      return u"Tor";
++    }
++    std::string_view scheme = url.scheme();
++    if (scheme == "ipfs" || scheme == "ipns") {
++      return u"IPFS";
++    }
++  }
++
+   switch (GetSecurityLevel()) {
+     case security_state::WARNING:
+       return l10n_util::GetStringUTF16(IDS_NOT_SECURE_VERBOSE_STATE);

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Preference
+        android:key="sovereignty_tor"
+        android:fragment="org.chromium.chrome.browser.sovereignty.SovereigntyTorFragment"
+        android:title="@string/sovereignty_tor_title" />
+
+    <Preference
+        android:key="sovereignty_ipfs"
+        android:fragment="org.chromium.chrome.browser.sovereignty.SovereigntyIpfsFragment"
+        android:title="@string/sovereignty_ipfs_title" />
+
+    <Preference
+        android:key="sovereignty_activity_log"
+        android:fragment="org.chromium.chrome.browser.sovereignty.SovereigntyActivityLogFragment"
+        android:title="@string/sovereignty_activity_log_title"
+        android:summary="@string/sovereignty_activity_log_summary" />
+
+</PreferenceScreen>

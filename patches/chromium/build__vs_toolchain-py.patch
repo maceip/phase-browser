@@ -1,0 +1,31 @@
+diff --git a/build/vs_toolchain.py b/build/vs_toolchain.py
+index d909f5b36f..8995ba78dc 100755
+--- a/build/vs_toolchain.py
++++ b/build/vs_toolchain.py
+@@ -457,6 +457,9 @@ def _CopyDebugger(target_dir, target_cpu):
+ 
+   msdia140.dll is needed for tools like symupload.exe and dump_syms.exe.
+   """
++  import platform
++  if platform.system() != 'Windows':
++    return
+   win_sdk_dir = SetEnvironmentAndGetSDKDir()
+   if not win_sdk_dir:
+     return
+@@ -507,6 +510,16 @@ def ShouldUpdateToolchain():
+ 
+ 
+ def Update(force=False, no_download=False):
++  # Skip ciopfs/toolchain download on Linux cross-compilation.
++  # We already have the Windows SDK at /opt/microsoft with case-fold symlinks.
++  import platform
++  if platform.system() != "Windows" and os.path.isdir('/opt/microsoft/VC'):
++    # Write the json data file so other tools find the toolchain
++    if not os.path.exists(json_data_file):
++      import json
++      with open(json_data_file, "w") as f:
++        json.dump({"path": "/opt/microsoft"}, f)
++    return 0
+   """Requests an update of the toolchain to the specific hashes we have at
+   this revision. The update outputs a .json of the various configuration
+   information required to pass to gyp which we use in |GetToolchainDir()|.

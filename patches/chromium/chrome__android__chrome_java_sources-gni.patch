@@ -1,0 +1,16 @@
+diff --git a/chrome/android/chrome_java_sources.gni b/chrome/android/chrome_java_sources.gni
+index 308d985388..56ccf4724a 100644
+--- a/chrome/android/chrome_java_sources.gni
++++ b/chrome/android/chrome_java_sources.gni
+@@ -996,6 +996,11 @@ chrome_java_sources = [
+   "java/src/org/chromium/chrome/browser/services/gcm/GcmUma.java",
+   "java/src/org/chromium/chrome/browser/settings/FragmentDependencyProvider.java",
+   "java/src/org/chromium/chrome/browser/settings/MainSettings.java",
++  "java/src/org/chromium/chrome/browser/sovereignty/SovereigntySettingsFragment.java",
++  "java/src/org/chromium/chrome/browser/sovereignty/SovereigntyTorFragment.java",
++  "java/src/org/chromium/chrome/browser/sovereignty/SovereigntyIpfsFragment.java",
++  "java/src/org/chromium/chrome/browser/sovereignty/SovereigntyRuntimeBridge.java",
++  "java/src/org/chromium/chrome/browser/sovereignty/SovereigntyActivityLogFragment.java",
+   "java/src/org/chromium/chrome/browser/settings/MultiColumnSettings.java",
+   "java/src/org/chromium/chrome/browser/settings/MultiColumnTitleUpdater.java",
+   "java/src/org/chromium/chrome/browser/settings/SelectionDecoration.java",

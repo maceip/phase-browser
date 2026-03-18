@@ -1,0 +1,27 @@
+import("//build/config/features.gni")
+
+component("sovereignty") {
+  sources = [
+    "context_prefs.cc",
+    "context_prefs.h",
+    "sovereign_pipe.h",
+    "pipe_registry.h",
+    "pipe_registry.cc",
+    "sovereignty_interceptor.h",
+    "sovereignty_interceptor.cc",
+    "sovereignty_log.cc",
+    "sovereignty_log.h",
+  ]
+
+  defines = [ "IS_SOVEREIGNTY_IMPL" ]
+
+  include_dirs = [ "." ]
+
+  deps = [
+    "//base",
+    "//components/prefs",
+    "//content/public/browser",
+    "//services/network/public/cpp",
+    "//url",
+  ]
+}

@@ -1,0 +1,48 @@
+  <style include="cr-shared-style settings-shared">
+    .info-row {
+      align-items: center;
+      display: flex;
+      min-height: var(--cr-section-min-height);
+      padding: 0 var(--cr-section-padding);
+    }
+    .info-label {
+      color: var(--cr-secondary-text-color);
+      margin-inline-end: 8px;
+    }
+  </style>
+  <settings-subpage
+      page-title="$i18n{sovereigntyIpfs}"
+      route-path$="[[routePath]]">
+    <settings-toggle-button id="dnslinkFallbackToggle"
+        checked="{{dnslinkFallback_}}"
+        label="$i18n{sovereigntyIpfsDnslinkFallback}"
+        no-set-pref
+        on-change="onDnslinkFallbackChanged_"
+        sub-label="$i18n{sovereigntyIpfsDnslinkFallbackSublabel}">
+    </settings-toggle-button>
+    <settings-toggle-button id="discoveryHttpToggle"
+        class="hr"
+        checked="{{discoveryHttp_}}"
+        label="$i18n{sovereigntyIpfsDiscoveryHttp}"
+        no-set-pref
+        on-change="onDiscoveryHttpChanged_"
+        sub-label="$i18n{sovereigntyIpfsDiscoveryHttpSublabel}">
+    </settings-toggle-button>
+    <div class="info-row hr">
+      <span class="info-label">$i18n{sovereigntyIpfsDiscoveryRate}</span>
+      <span id="discoveryRate">[[discoveryRate_]]</span>
+    </div>
+    <div class="info-row hr">
+      <span class="info-label">Recent Activity</span>
+    </div>
+    <template is="dom-if" if="[[!hasLogEntries_()]]">
+      <div class="info-row">
+        <span class="info-value">No IPFS activity logged yet.</span>
+      </div>
+    </template>
+    <template is="dom-repeat" items="[[logEntries_]]">
+      <div class="info-row">
+        <span class="info-value">[[formatTimestamp_(item.ts)]] [[item.msg]]</span>
+      </div>
+    </template>
+  </settings-subpage>

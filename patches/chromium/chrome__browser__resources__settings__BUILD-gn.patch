@@ -1,0 +1,15 @@
+diff --git a/chrome/browser/resources/settings/BUILD.gn b/chrome/browser/resources/settings/BUILD.gn
+index 2e2292ff95..b4fe3041aa 100644
+--- a/chrome/browser/resources/settings/BUILD.gn
++++ b/chrome/browser/resources/settings/BUILD.gn
+@@ -108,6 +108,10 @@ build_webui("build") {
+     "on_startup_page/startup_url_dialog.ts",
+     "on_startup_page/startup_url_entry.ts",
+     "on_startup_page/startup_urls_page.ts",
++    "sovereignty_page/sovereignty_page_index.ts",
++    "sovereignty_page/sovereignty_page.ts",
++    "sovereignty_page/sovereignty_tor_subpage.ts",
++    "sovereignty_page/sovereignty_ipfs_subpage.ts",
+     "people_page/people_page_index.ts",
+     "people_page/people_page.ts",
+     "people_page/signout_dialog.ts",

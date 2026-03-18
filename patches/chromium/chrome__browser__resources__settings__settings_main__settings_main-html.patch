@@ -1,0 +1,21 @@
+diff --git a/chrome/browser/resources/settings/settings_main/settings_main.html b/chrome/browser/resources/settings/settings_main/settings_main.html
+index 984fd2c865..01cfffbd06 100644
+--- a/chrome/browser/resources/settings/settings_main/settings_main.html
++++ b/chrome/browser/resources/settings/settings_main/settings_main.html
+@@ -164,6 +164,16 @@
+     </div>
+   </template>
+ 
++  <template is="dom-if" if="[[showPage_(pageVisibility_.sovereignty)]]">
++    <div slot="view" id="sovereignty">
++      <template is="dom-if" if="[[renderPlugin_(
++          routes_.SOVEREIGNTY, lastRoute_, inSearchMode_)]]">
++        <settings-sovereignty-page-index prefs="{{prefs}}">
++        </settings-sovereignty-page-index>
++      </template>
++    </div>
++  </template>
++
+   <template is="dom-if" if="[[showPage_(pageVisibility_.languages)]]">
+     <div slot="view" id="languages">
+       <template is="dom-if" if="[[renderPlugin_(

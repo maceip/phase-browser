@@ -1,0 +1,13 @@
+diff --git a/chrome/android/chrome_java_resources.gni b/chrome/android/chrome_java_resources.gni
+index 151467c0cc..492b92004e 100644
+--- a/chrome/android/chrome_java_resources.gni
++++ b/chrome/android/chrome_java_resources.gni
+@@ -673,4 +673,8 @@ chrome_java_resources = [
+   "java/res/xml/search_widget_info.xml",
+   "java/res/xml/tracing_preferences.xml",
+   "java/res/xml/unified_account_settings_preferences.xml",
++  "java/res/xml/sovereignty_preferences.xml",
++  "java/res/xml/sovereignty_tor_preferences.xml",
++  "java/res/xml/sovereignty_ipfs_preferences.xml",
++  "java/res/values/strings_sovereignty.xml",
+ ]

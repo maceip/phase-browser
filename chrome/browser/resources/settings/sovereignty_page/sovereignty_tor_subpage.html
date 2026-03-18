@@ -1,0 +1,99 @@
+  <style include="cr-shared-style settings-shared">
+    .info-row {
+      align-items: center;
+      display: flex;
+      min-height: var(--cr-section-min-height);
+      padding: 0 var(--cr-section-padding);
+    }
+    .info-label {
+      color: var(--cr-secondary-text-color);
+      margin-inline-end: 8px;
+      min-width: 100px;
+    }
+    .info-value {
+      color: var(--cr-primary-text-color);
+    }
+    .progress-container {
+      padding: 0 var(--cr-section-padding);
+      padding-bottom: 16px;
+    }
+    .progress-bar-bg {
+      background: var(--cr-secondary-text-color-rgb, rgba(0,0,0,0.1));
+      border-radius: 4px;
+      height: 8px;
+      overflow: hidden;
+      width: 100%;
+    }
+    .progress-bar-fill {
+      background: var(--cr-link-color, #1a73e8);
+      border-radius: 4px;
+      height: 100%;
+      transition: width 0.5s ease;
+    }
+    .progress-label {
+      color: var(--cr-secondary-text-color);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    .status-running {
+      color: #1e8e3e;
+    }
+    .status-failed {
+      color: #d93025;
+    }
+    .status-starting {
+      color: #e8710a;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+  <settings-subpage
+      page-title="$i18n{sovereigntyTor}"
+      route-path$="[[routePath]]">
+    <settings-toggle-button id="torEnabledToggle"
+        checked="{{torEnabled_}}"
+        label="$i18n{sovereigntyTorEnable}"
+        no-set-pref
+        on-change="onTorToggleChanged_"
+        sub-label="[[getTorSublabel_(torStatus_)]]">
+    </settings-toggle-button>
+
+    <div class$="progress-container [[getProgressClass_(torStatus_)]]">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill"
+            style$="width: [[getProgressWidth_(torStatus_)]]%">
+        </div>
+      </div>
+      <div class="progress-label">[[torStatus_]]</div>
+    </div>
+
+    <template is="dom-if" if="[[isTorRunning_(torStatus_)]]">
+      <div class="info-row hr">
+        <span class="info-label">SOCKS Port</span>
+        <span class="info-value" id="torSocksPort">
+          [[getPortDisplay_(torSocksPort_)]]
+        </span>
+      </div>
+      <div class="info-row hr">
+        <span class="info-label">Control Port</span>
+        <span class="info-value" id="torControlPort">
+          [[getPortDisplay_(torControlPort_)]]
+        </span>
+      </div>
+    </template>
+
+    <div class="info-row hr">
+      <span class="info-label">Recent Activity</span>
+    </div>
+    <template is="dom-if" if="[[!hasLogEntries_()]]">
+      <div class="info-row">
+        <span class="info-value">No Tor activity logged yet.</span>
+      </div>
+    </template>
+    <template is="dom-repeat" items="[[logEntries_]]">
+      <div class="info-row">
+        <span class="info-value">[[formatTimestamp_(item.ts)]] [[item.msg]]</span>
+      </div>
+    </template>
+  </settings-subpage>

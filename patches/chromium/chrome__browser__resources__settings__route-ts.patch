@@ -1,0 +1,19 @@
+diff --git a/chrome/browser/resources/settings/route.ts b/chrome/browser/resources/settings/route.ts
+index b24d2026c4..64b6aee31f 100644
+--- a/chrome/browser/resources/settings/route.ts
++++ b/chrome/browser/resources/settings/route.ts
+@@ -270,6 +270,14 @@ function createRoutes(): SettingsRoutes {
+         '/onStartup', 'onStartup', loadTimeData.getString('onStartup'));
+   }
+ 
++  if (visibility.sovereignty !== false) {
++    r.SOVEREIGNTY = r.BASIC.createSection(
++        '/sovereignty', 'sovereignty',
++        loadTimeData.getString('sovereignty'));
++    r.SOVEREIGNTY_TOR = r.SOVEREIGNTY.createChild('/sovereignty/tor');
++    r.SOVEREIGNTY_IPFS = r.SOVEREIGNTY.createChild('/sovereignty/ipfs');
++  }
++
+   // Advanced Routes
+   r.ADVANCED = new Route('/advanced');
+ 
