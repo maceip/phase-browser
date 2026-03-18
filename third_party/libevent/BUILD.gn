@@ -1,0 +1,95 @@
+# third_party/libevent/BUILD.gn
+# libevent 2.1.12-stable — built for use by Tor.
+
+config("libevent_config") {
+  include_dirs = [
+    ".",
+    "include",
+  ]
+  if (is_win) {
+    include_dirs += [ "compat" ]
+  }
+}
+
+static_library("libevent") {
+  public_configs = [ ":libevent_config" ]
+
+  sources = [
+    "buffer.c",
+    "bufferevent.c",
+    "bufferevent_filter.c",
+    "bufferevent_openssl.c",
+    "bufferevent_pair.c",
+    "bufferevent_ratelim.c",
+    "bufferevent_sock.c",
+    "evdns.c",
+    "event.c",
+    "event_tagging.c",
+    "evmap.c",
+    "evrpc.c",
+    "evthread.c",
+    "evutil.c",
+    "evutil_rand.c",
+    "evutil_time.c",
+    "http.c",
+    "listener.c",
+    "log.c",
+    "poll.c",
+    "select.c",
+    "signal.c",
+    "strlcpy.c",
+  ]
+
+  if (is_linux || is_android) {
+    sources += [
+      "epoll.c",
+      "evthread_pthread.c",
+    ]
+  }
+
+  if (is_win) {
+    sources -= [
+      "poll.c",
+    ]
+    sources += [
+      "evthread_win32.c",
+      "win32select.c",
+      "buffer_iocp.c",
+      "bufferevent_async.c",
+      "event_iocp.c",
+    ]
+  }
+
+  configs -= [ "//build/config/compiler:chromium_code" ]
+  configs += [ "//build/config/compiler:no_chromium_code" ]
+
+  if (is_win) {
+    defines = [ "WIN32", "_CRT_SECURE_NO_WARNINGS" ]
+    cflags_c = [
+      "-Wno-sign-compare",
+      "-Wno-unused-parameter",
+      "-Wno-unused-variable",
+      "-Wno-implicit-fallthrough",
+      "-Wno-deprecated-declarations",
+      "-Wno-implicit-function-declaration",
+      "-Wno-int-conversion",
+      "-Wno-incompatible-pointer-types",
+    ]
+    libs = [ "ws2_32.lib" ]
+  } else {
+    defines = [ "_GNU_SOURCE" ]
+    cflags_c = [
+      "-Wno-sign-compare",
+      "-Wno-unused-parameter",
+      "-Wno-unused-variable",
+      "-Wno-implicit-fallthrough",
+      "-Wno-deprecated-declarations",
+      "-Wno-implicit-function-declaration",
+      "-Wno-int-conversion",
+      "-Wno-incompatible-pointer-types",
+      "-std=gnu11",
+    ]
+  }
+
+  deps = [ "//third_party/boringssl" ]
+}

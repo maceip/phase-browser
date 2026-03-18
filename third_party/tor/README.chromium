@@ -1,0 +1,22 @@
+Name: Tor
+Short Name: tor
+URL: https://www.torproject.org/
+Version: 0.4.8.16
+License: BSD 3-Clause
+License File: NOT_SHIPPED (binary only, not compiled from source in-tree)
+Security Critical: yes
+Shipped: yes
+
+Description:
+Pre-built Tor client binary for .onion routing support.
+
+The Windows binary comes from the Tor Expert Bundle:
+  https://www.torproject.org/download/tor/
+
+The Android binary is cross-compiled from Tor source using the Android NDK.
+
+The Tor binary is launched as a child process and communicates via its
+control port. It is NOT linked into the Chrome binary.
+
+Local Modifications:
+None. These are unmodified upstream binaries.
